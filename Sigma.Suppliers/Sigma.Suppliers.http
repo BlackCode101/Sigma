@@ -1,0 +1,6 @@
+@Sigma.Suppliers_HostAddress = http://localhost:5118
+
+GET {{Sigma.Suppliers_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

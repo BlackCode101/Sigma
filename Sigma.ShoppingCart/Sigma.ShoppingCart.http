@@ -1,0 +1,6 @@
+@Sigma.ShoppingCart_HostAddress = http://localhost:5241
+
+GET {{Sigma.ShoppingCart_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

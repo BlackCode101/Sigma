@@ -1,0 +1,6 @@
+@Sigma.Auth_HostAddress = http://localhost:5285
+
+GET {{Sigma.Auth_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
