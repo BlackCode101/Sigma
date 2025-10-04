@@ -1,4 +1,5 @@
-﻿using Sigma.Orders.Application.DTOs;
+﻿using Sigma.Contracts;
+using Sigma.Orders.Application.DTOs;
 using Sigma.Orders.Infrastructure.Data.Models;
 
 namespace Sigma.Orders.Infrastructure.Services.Interfaces

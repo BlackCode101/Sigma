@@ -1,9 +1,11 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 using Sigma.Auth.Application.DTOs;
 using Sigma.Auth.Infrastructure.Data.Models;
 using Sigma.Auth.Infrastructure.Repository.Interfaces;
 using Sigma.Auth.Infrastructure.Services.Interfaces;
+using Sigma.Auth.Services.RabbitMQSender;
 using System.Net;
 
 namespace Sigma.Auth.Infrastructure.Services.Implementation
@@ -13,11 +15,16 @@ namespace Sigma.Auth.Infrastructure.Services.Implementation
         private IAuthRepository _authRepository;
         private IMapper _mapper;
         private ITokenService _tokenService;
-        public AuthService(IAuthRepository authRepository, IMapper mapper, ITokenService tokenService)
+        private readonly IConfiguration _configuration;
+        private readonly IRabbitMQAuthMessageSender _rabbitMQAuthMessageBus;
+
+        public AuthService(IAuthRepository authRepository, IMapper mapper, ITokenService tokenService, IConfiguration configuration, IRabbitMQAuthMessageSender rabbitMQAuthMessageBus)
         {
             _authRepository = authRepository;
             _mapper = mapper;
             _tokenService = tokenService;
+            _rabbitMQAuthMessageBus = rabbitMQAuthMessageBus;
+            _configuration = configuration;
         }
 
         public async Task<(LoginResponseDto? Response, IEnumerable<IdentityError>? Errors)> Register(RegisterDto registerDto)
@@ -37,6 +44,17 @@ namespace Sigma.Auth.Infrastructure.Services.Implementation
                     User = userDto,
                     Token = _tokenService.CreateToken(appUser, roles) ?? ""
                 };
+
+                try
+                {
+                    //RabbitMQ
+                    string queueName = _configuration.GetValue<string>("TopicAndQueueNames:NewUserQueue")!;
+                    await _rabbitMQAuthMessageBus.SendMessage(registerDto.Email, queueName);
+                }
+                catch
+                {
+                }
+
                 return (loginResponseDto, null);
             }
             else
@@ -123,7 +141,7 @@ namespace Sigma.Auth.Infrastructure.Services.Implementation
                 return 0;
             }
             _mapper.Map(userDto, userDb);
-            return await _authRepository.UpdateUser(userDb,userDto.Role);
+            return await _authRepository.UpdateUser(userDb, userDto.Role);
         }
     }
 }

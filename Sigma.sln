@@ -19,6 +19,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sigma.ShoppingCart", "Sigma
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sigma.Orders", "Sigma.Orders\Sigma.Orders.csproj", "{A313AC0F-0F5F-4B01-A3D6-248AB2FD092D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sigma.Email", "Sigma.Email\Sigma.Email.csproj", "{33FDFDE3-9876-4723-B6A5-8C0654E87993}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -49,6 +51,10 @@ Global
 		{A313AC0F-0F5F-4B01-A3D6-248AB2FD092D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A313AC0F-0F5F-4B01-A3D6-248AB2FD092D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A313AC0F-0F5F-4B01-A3D6-248AB2FD092D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{33FDFDE3-9876-4723-B6A5-8C0654E87993}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33FDFDE3-9876-4723-B6A5-8C0654E87993}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33FDFDE3-9876-4723-B6A5-8C0654E87993}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33FDFDE3-9876-4723-B6A5-8C0654E87993}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -60,6 +66,7 @@ Global
 		{8646A849-BF11-4CAA-91B0-CDCE0B276D51} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{6970BEC8-B129-4BCB-9142-F27EED264723} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{A313AC0F-0F5F-4B01-A3D6-248AB2FD092D} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{33FDFDE3-9876-4723-B6A5-8C0654E87993} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {2CE2D208-A20F-4638-BBA1-DE9F1B362982}

@@ -14,13 +14,17 @@ namespace Sigma.Products.Infrastructure.Services.AlienServices
 
         public async Task<IReadOnlyList<SupplierShortDTO>> GetSuppliersByIdsBasicAsync(IEnumerable<int> ids)
         {
+            Serilog.Log.Information("GetSuppliersByIdsBasicAsync called with ids: {Ids}", string.Join(", ", ids));
             //var query = string.Join("&", ids.Select(i => $"ids={i}"));
-            var query = string.Join(",", ids);
-            var response = await _httpClient.GetFromJsonAsync<APIResponse<List<SupplierShortDTO>>>(
-                $"/api/supplier/GeSuppliersByIdsBasic?ids={query}"
-            );
-
-            return response?.Data ?? new List<SupplierShortDTO>();
+            if (ids.Any())
+            {
+                var query = string.Join(",", ids);
+                var response = await _httpClient.GetFromJsonAsync<APIResponse<List<SupplierShortDTO>>>(
+                    $"/api/supplier/GeSuppliersByIdsBasic?ids={query}"
+                );
+             return response?.Data ?? new List<SupplierShortDTO>();
+            }
+            return  new List<SupplierShortDTO>();
         }
 
         public async Task<SupplierShortDTO> GetSupplierByIdBasicAsync(int id)

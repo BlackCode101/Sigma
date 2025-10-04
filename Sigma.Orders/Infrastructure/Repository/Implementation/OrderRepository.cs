@@ -16,7 +16,8 @@ namespace Sigma.Orders.Infrastructure.Repository.Implementation
         public async Task<int> AddOrder(Order order)
         {
             _appDbContext.Orders.Add(order);
-            return await _appDbContext.SaveChangesAsync();
+             await _appDbContext.SaveChangesAsync();
+            return order.Id;
         }
 
         public async Task<int> UpdateOrder(Order order)

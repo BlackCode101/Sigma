@@ -31,19 +31,19 @@ namespace Sigma.Orders.Application.DTOs
         public DateTime Updated { get; set; } = DateTime.UtcNow;
     }
 
-    public class OrderDTO
-    {
-        [Key]
-        public int Id { get; set; }
-        public string UserId { get; set; }
-        public int CartHeaderId { get; set; }
+    //public class OrderDTO
+    //{
+    //    [Key]
+    //    public int Id { get; set; }
+    //    public string UserId { get; set; }
+    //    public int CartHeaderId { get; set; }
 
-        [Range(0, double.MaxValue), Column(TypeName = "decimal(18,2)")]
-        public decimal OrderTotal { get; set; }
-        public string OrderStatus { get; set; } = "";
-        public DateTime Created { get; set; }
-        public DateTime Updated { get; set; }
-    }
+    //    [Range(0, double.MaxValue), Column(TypeName = "decimal(18,2)")]
+    //    public decimal OrderTotal { get; set; }
+    //    public string OrderStatus { get; set; } = "";
+    //    public DateTime Created { get; set; }
+    //    public DateTime Updated { get; set; }
+    //}
 
     public class OrderDetailsWithCartDTO
     {

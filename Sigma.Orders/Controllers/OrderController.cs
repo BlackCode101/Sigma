@@ -3,11 +3,14 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Sigma.Orders.Application.DTOs;
 using Sigma.Orders.Infrastructure.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
+using Sigma.Contracts;
 
 namespace Sigma.Orders.Controllers
 {
     [Route("api/Order")]
     [ApiController]
+    [Authorize]
     public class OrderController : ControllerBase
     {
         private IOrderService _orderService;
