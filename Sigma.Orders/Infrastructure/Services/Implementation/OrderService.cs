@@ -4,6 +4,7 @@ using Sigma.Orders.Application.DTOs;
 using Sigma.Orders.Infrastructure.Data.Models;
 using Sigma.Orders.Infrastructure.Repository.Interfaces;
 using Sigma.Orders.Infrastructure.Services.Interfaces;
+using Sigma.Orders.RabbitMQOrderSender;
 
 namespace Sigma.Orders.Infrastructure.Services.Implementation
 {
@@ -12,17 +13,35 @@ namespace Sigma.Orders.Infrastructure.Services.Implementation
         private IOrderRepository _orderRepository;
         private IMapper _mapper;
         private ICartClient _cartClient;
-        public OrderService(IOrderRepository orderRepository, IMapper mapper, ICartClient cartClient)
+        private readonly IConfiguration _configuration;
+        private readonly IRabbitMQOrderSender _rabbitMQOrderSender;
+        public OrderService(IOrderRepository orderRepository, IMapper mapper, ICartClient cartClient,IConfiguration configuration, IRabbitMQOrderSender rabbitMQOrderSender)
         {
             _orderRepository = orderRepository;
             _mapper = mapper;
             _cartClient = cartClient;
+            _configuration= configuration;
+            _rabbitMQOrderSender = rabbitMQOrderSender;
         }
 
         public async Task<int> AddOrder(AddOrderDTO orderdto)
         {
-            Order order = _mapper.Map<Order>(orderdto);
-            return await _orderRepository.AddOrder(order);
+            try
+            {
+                Order order = _mapper.Map<Order>(orderdto);
+                var rec = await _orderRepository.AddOrder(order);
+
+                OrderDTO dto = _mapper.Map<OrderDTO>(order);
+
+                //RabbitMQ
+                var exchangeName = _configuration.GetValue<string>("TopicAndQueueNames:OrderCreatedTopic");
+                await _rabbitMQOrderSender.SendMessage(dto, exchangeName);
+                return rec;
+            }
+            catch (Exception ex)
+            {
+                return 0;
+            }
         }
 
         public async Task<int> UpdateOrder(UpdateOrderDTO orderDto)

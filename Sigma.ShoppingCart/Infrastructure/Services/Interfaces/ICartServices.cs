@@ -17,6 +17,5 @@ namespace Sigma.ShoppingCart.Infrastructure.Services.Interfaces
         Task<CartDetailsForUserDto?> GetCartForUser(string userId);
         Task<CartDetailsForUserDto?> GetCartDetailsByHeaderId(int headerId);
         Task<CartDetailsForUserDto> GetCartDetailsByHeaderIdForOrder(int headerId);
-
     }
 }

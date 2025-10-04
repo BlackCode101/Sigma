@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Sigma.Contracts
 {
@@ -81,6 +82,7 @@ namespace Sigma.Contracts
         public bool OrderPlaced { get; set; }=false;
         public double? Discount { get; set; } = 0;
         public decimal? CartTotal { get; set; } = 0;
+        public string Email { get; set; }
     }
 
     public class CartDetailsWithProductDto
@@ -97,5 +99,19 @@ namespace Sigma.Contracts
     {
         public CartHeaderDto? CartHeaderDto { get; set; }
         public List<CartDetailsWithProductDto>? CartDetailsWithProductDto { get; set; }
+    }
+
+    public class OrderDTO
+    {
+        [Key]
+        public int Id { get; set; }
+        public string UserId { get; set; }
+        public int CartHeaderId { get; set; }
+
+        [Range(0, double.MaxValue), Column(TypeName = "decimal(18,2)")]
+        public decimal OrderTotal { get; set; }
+        public string OrderStatus { get; set; } = "";
+        public DateTime Created { get; set; }
+        public DateTime Updated { get; set; }
     }
 }

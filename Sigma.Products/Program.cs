@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
 using Sigma.Contracts;
 using Sigma.Products.Helper;
 using Sigma.Products.Infrastructure.Data.SQL;
@@ -27,6 +28,10 @@ builder.Services.AddHttpClient<ISupplierClient, SupplierHttpClient>(client =>
  
 var app = builder.Build();
 
+Log.Logger = new LoggerConfiguration()
+    .WriteTo.Console()
+    .CreateLogger();
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -46,6 +51,7 @@ app.MapControllers();
 
 ApplyMigrations();
 
+Serilog.Log.Information("Starting Product Service");
 app.Run();
 
 void ApplyMigrations()

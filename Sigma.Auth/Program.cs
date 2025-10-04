@@ -7,6 +7,7 @@ using Sigma.Auth.Infrastructure.Repository.Implementation;
 using Sigma.Auth.Infrastructure.Repository.Interfaces;
 using Sigma.Auth.Infrastructure.Services.Implementation;
 using Sigma.Auth.Infrastructure.Services.Interfaces;
+using Sigma.Auth.Services.RabbitMQSender;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +24,7 @@ builder.Services.AddAutoMapper(typeof(MappingConfig));
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
+builder.Services.AddScoped<IRabbitMQAuthMessageSender, RabbitMQAuthMessageSender>();
 
 var app = builder.Build();
 

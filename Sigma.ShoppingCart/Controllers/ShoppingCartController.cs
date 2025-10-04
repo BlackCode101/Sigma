@@ -1,5 +1,8 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
+using Sigma.Auth.Services.RabbitMQSender;
 using Sigma.Contracts;
 using Sigma.ShoppingCart.Application.DTOs;
 using Sigma.ShoppingCart.Infrastructure.Services.Interfaces;
@@ -8,13 +11,18 @@ namespace Sigma.ShoppingCart.Controllers
 {
     [Route("api/shoppingcart")]
     [ApiController]
+    [Authorize]
     public class ShoppingCartController : ControllerBase
     {
         private ICartServices _cartServices;
-        
-        public ShoppingCartController(ICartServices cartServices, IMapper mapper)
+        private readonly IConfiguration _configuration;
+        private readonly IRabbitMQCartSender _rabbitMQCartSender;
+
+        public ShoppingCartController(ICartServices cartServices, IMapper mapper, IConfiguration configuration, IRabbitMQCartSender rabbitMQCartSender)
         {
             _cartServices = cartServices;
+            _rabbitMQCartSender = rabbitMQCartSender;
+            _configuration = configuration;
         }
 
         [HttpPost("UpsertShoppingCart")]
@@ -288,5 +296,32 @@ namespace Sigma.ShoppingCart.Controllers
             }
         }
 
+        [HttpPost("EmailShoppingCart")]
+        public async Task<IActionResult> EmailShoppingCart(CartDetailsForUserDto cartDto)
+        {
+            //RabbitMQ
+            string queueName = _configuration.GetValue<string>("TopicAndQueueNames:EmailShoppingCartQueue")!;
+            bool sent = await _rabbitMQCartSender.SendMessage(cartDto, queueName);
+            
+            if (!sent)
+            {
+                return BadRequest(new APIResponse<string>{
+                    Data = null,
+                    Message = "failed",
+                    Success = false,
+                    TotalCount = 0
+                });
+            }
+            else
+            {
+                return Ok(new APIResponse<string>
+                {
+                    Data = "",
+                    Message = "Success",
+                    Success = true,
+                    TotalCount = cartDto.CartDetailsWithProductDto.Count()
+                });
+            }
+        }
     }
 }
